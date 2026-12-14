@@ -18,6 +18,20 @@ func Calc(a int, op string, b int) (result int, err error) {
 
 	case "%":
 		result = a % b
+
+	case "^":
+		if b < 0 {
+			panic("negative expanent")
+		}
+
+		result = 1
+
+		for i := 0; i < b; i++ {
+			result *= a
+		}
+
+	default:
+		panic(fmt.Sprintf("unknown operator %q", op))
 	}
 
 	return result, nil
@@ -33,6 +47,7 @@ func main() {
 		{7, "-", 12},
 		{7, "*", 6},
 		{7, "/", 2},
+		{2, "^", 10},
 	}
 
 	for _, operation := range operations {
