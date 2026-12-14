@@ -77,4 +77,6 @@ func main() {
 			fmt.Println(operation.a, operation.op, operation.b, " = ", result)
 		}
 	}
+
+	fmt.Println("calculator still running")
 }
