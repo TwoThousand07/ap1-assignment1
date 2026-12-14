@@ -27,5 +27,48 @@ func (e ValidationError) Error() string {
 // Sentinel error
 var ErrUnavailable = errors.New("book is not available")
 
+type Book struct {
+	ID        int
+	Available bool
+}
+
+var books = []Book{
+	{ID: 1, Available: true},
+	{ID: 2, Available: false},
+}
+
+func FindBook(id int) (*Book, error) {
+	for i := range books {
+		if books[i].ID == id {
+			return &books[i], nil
+		}
+	}
+
+	return nil, &NotFoundError{ID: id}
+}
+
+func BorrowBook(id int, member string) error {
+	if member == "" {
+		return ValidationError{
+			Field:   "member",
+			Problem: "must not be empty",
+		}
+	}
+
+	book, err := FindBook(id)
+
+	if err != nil {
+		return fmt.Errorf("borrow book %d: %w", id, err)
+	}
+
+	if !book.Available {
+		return fmt.Errorf("borrow book %d: %w", id, ErrUnavailable)
+	}
+
+	book.Available = false
+
+	return nil
+}
+
 func main() {
 }
